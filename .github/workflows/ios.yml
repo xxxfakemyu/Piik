@@ -24,10 +24,11 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Diagnose project
-        run: |
-          xcodebuild -list -project mobile/ios/Piik.xcodeproj
-          xcodebuild -showBuildSettings -project mobile/ios/Piik.xcodeproj -target Piik -sdk iphonesimulator | head -40
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate --project mobile/ios
 
       - name: Build for iOS Simulator
         run: >

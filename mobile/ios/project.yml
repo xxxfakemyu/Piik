@@ -1,0 +1,23 @@
+name: Piik
+options:
+  bundleIdPrefix: tv.piik
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: en
+
+targets:
+  Piik:
+    type: application
+    platform: iOS
+    sources:
+      - path: Piik
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: tv.piik.ios
+        PRODUCT_NAME: Piik
+        INFOPLIST_FILE: Piik/Info.plist
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: Piik/Piik.entitlements
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.0"
+        CLANG_ENABLE_MODULES: YES

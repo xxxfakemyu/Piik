@@ -26,3 +26,6 @@ benchmark-results/
 .DS_Store
 Thumbs.db
 *.swp
+
+# XcodeGen-generated iOS project (regenerated in CI from mobile/ios/project.yml)
+mobile/ios/Piik.xcodeproj/
