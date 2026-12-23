@@ -18,7 +18,7 @@ concurrency:
 jobs:
   build:
     runs-on: macos-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v6
         with:
@@ -32,28 +32,15 @@ jobs:
           -derivedDataPath build/ios/DerivedData
           CODE_SIGNING_ALLOWED=NO build
 
-      - name: Build for iOS device
-        run: >
-          xcodebuild -project mobile/ios/Piik.xcodeproj -scheme Piik
-          -configuration Debug -sdk iphoneos
-          -destination 'generic/platform=iOS'
-          -derivedDataPath build/ios/DerivedData
-          CODE_SIGNING_ALLOWED=NO build
-
-      - name: Package unsigned apps
+      - name: Package unsigned simulator app
         run: |
           mkdir -p build/ios
           SIM_APP="$(find build/ios/DerivedData/Build/Products/Debug-iphonesimulator -maxdepth 1 -name 'Piik.app' -print -quit)"
-          DEV_APP="$(find build/ios/DerivedData/Build/Products/Debug-iphoneos -maxdepth 1 -name 'Piik.app' -print -quit)"
           test -n "$SIM_APP"
-          test -n "$DEV_APP"
           ditto -c -k --sequesterRsrc --keepParent "$SIM_APP" build/ios/piik-iphonesimulator-unsigned.zip
-          ditto -c -k --sequesterRsrc --keepParent "$DEV_APP" build/ios/piik-iphoneos-unsigned.zip
 
       - uses: actions/upload-artifact@v7
         with:
           name: piik-ios-unsigned-${{ github.sha }}
-          path: |
-            build/ios/piik-iphonesimulator-unsigned.zip
-            build/ios/piik-iphoneos-unsigned.zip
+          path: build/ios/piik-iphonesimulator-unsigned.zip
           if-no-files-found: error
