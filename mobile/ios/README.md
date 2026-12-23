@@ -38,9 +38,9 @@ Not implemented yet:
 
 ## Build with the Apple SDK
 
-The iOS build requires macOS and Xcode 27 SDK. Local Linux checkouts cannot
+The iOS build requires macOS and the Apple SDK. Local Linux checkouts cannot
 compile Swift or link Apple frameworks; compilation runs in the
-`iOS build` GitHub Actions workflow on the `xcode-27` runner, which uploads
+`iOS build` GitHub Actions workflow on a hosted macOS runner, which uploads
 unsigned development `.app` bundles.
 
 To build locally on a Mac:
