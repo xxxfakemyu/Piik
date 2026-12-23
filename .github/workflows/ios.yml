@@ -54,8 +54,26 @@ jobs:
           test -n "$SIM_APP"
           ditto -c -k --sequesterRsrc --keepParent "$SIM_APP" build/ios/piik-iphonesimulator-unsigned.zip
 
+      - name: Build for iOS device (arm64, unsigned)
+        run: >
+          xcodebuild -project mobile/ios/Piik.xcodeproj -scheme Piik
+          -configuration Debug -sdk iphoneos
+          -destination 'generic/platform=iOS'
+          -derivedDataPath build/ios/DerivedData
+          CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+
+      - name: Package unsigned IPA
+        run: |
+          DEVICE_APP="$(find build/ios/DerivedData/Build/Products/Debug-iphoneos -maxdepth 1 -name 'Piik.app' -print -quit)"
+          test -n "$DEVICE_APP"
+          rm -rf build/ios/ipa && mkdir -p build/ios/ipa/Payload
+          cp -R "$DEVICE_APP" build/ios/ipa/Payload/Piik.app
+          (cd build/ios/ipa && zip -r -q ../../piik-ios-unsigned.ipa Payload)
+
       - uses: actions/upload-artifact@v7
         with:
           name: piik-ios-unsigned-${{ github.sha }}
-          path: build/ios/piik-iphonesimulator-unsigned.zip
+          path: |
+            build/ios/piik-iphonesimulator-unsigned.zip
+            build/ios/piik-ios-unsigned.ipa
           if-no-files-found: error
