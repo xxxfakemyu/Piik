@@ -51,6 +51,7 @@ sibling `web/` tree without Node.
 | `crates/server/src/web.rs` | Shared static delivery, document cache policy and network entries; build-time compression belongs to `scripts/build-web.mjs` |
 | `src/client/components`, `locales`, `ui`, `src/shared`, shared media/control helpers | Product controls, presentation and localized copy reused by App, Server and previews |
 | `crates/android`, `mobile/android` | JNI runtime and Android permission/service ownership; reuse Native capture and shared App composition |
+| `mobile/ios` | Swift `WKWebView` shell and iOS permission/capture companion; reuses the shared Web app and the Rust runtime facade, no second frontend or remote-control endpoint |
 | `mobile/cloudflared` | Overlay against its separately pinned upstream Go module; no Piik business core |
 
 [ADR-0016](../adr/0016-shared-rust-core.md) records the 3.0 framework. The
