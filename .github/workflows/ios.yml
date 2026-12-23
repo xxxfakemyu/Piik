@@ -24,8 +24,17 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install XcodeGen
-        run: brew install xcodegen
+      - name: Install XcodeGen (prebuilt universal binary)
+        run: |
+          set -e
+          mkdir -p /tmp/xgen && cd /tmp/xgen
+          curl -fsSL -o xgen.zip \
+            https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip
+          unzip -oq xgen.zip
+          chmod +x xcodegen/bin/xcodegen
+          cp -r xcodegen/bin/* /usr/local/bin/
+          cp -r xcodegen/share /usr/local/
+          xcodegen --version
 
       - name: Generate Xcode project
         run: xcodegen generate --spec mobile/ios/project.yml --project mobile/ios
