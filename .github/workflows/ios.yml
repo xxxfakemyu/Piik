@@ -24,6 +24,11 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Diagnose project
+        run: |
+          xcodebuild -list -project mobile/ios/Piik.xcodeproj
+          xcodebuild -showBuildSettings -project mobile/ios/Piik.xcodeproj -target Piik -sdk iphonesimulator | head -40
+
       - name: Build for iOS Simulator
         run: >
           xcodebuild -project mobile/ios/Piik.xcodeproj -scheme Piik
