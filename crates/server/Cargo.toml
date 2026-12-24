@@ -85,7 +85,7 @@ semver = "=1.0.28"
 h2 = "0.4"
 tokio = { version = "1", features = ["test-util"] }
 tower = { version = "0.5", features = ["util"] }
-netwatch = { version = "=0.20.0", git = "https://github.com/TNTcraftHIM/net-tools", rev = "d13e83360e917a63dfad6ed6254757542f7a45f9" }
+netwatch = { version = "=0.20.0", path = "../../native/third_party/netwatch" }
 
 # Workspace-root patch; match Native/Android and the Native README removal criteria.
 [patch.crates-io]
