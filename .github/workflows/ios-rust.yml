@@ -30,6 +30,11 @@ jobs:
           targets: aarch64-apple-ios
 
       - name: Build Piik iOS cdylib (arm64 device)
+        env:
+          # The bundled C sources (aws-lc, quickjs) reference `___chkstk_darwin`,
+          # which the iOS libSystem tbd only exports for deployment targets >= 13.
+          # Keep this in sync with the Xcode build's IPHONEOS_DEPLOYMENT_TARGET.
+          IPHONEOS_DEPLOYMENT_TARGET: "16.0"
         run: >
           cargo build --manifest-path crates/ios/Cargo.toml
           --target aarch64-apple-ios --release
