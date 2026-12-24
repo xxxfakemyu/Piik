@@ -1,0 +1,35 @@
+name: iOS Rust check
+
+on:
+  push:
+    branches: [feat/ios-client]
+    paths:
+      - 'crates/ios/**'
+      - 'crates/server/**'
+      - 'crates/native/**'
+      - 'crates/core/**'
+      - 'crates/nat/**'
+      - 'crates/mpd/**'
+      - '.github/workflows/ios-rust.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26-intel
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: dtolnay/rust-toolchain@1.91.0
+        with:
+          targets: aarch64-apple-ios
+
+      - name: Build Piik iOS cdylib (arm64 device)
+        run: >
+          cargo build --manifest-path crates/ios/Cargo.toml
+          --target aarch64-apple-ios --release

@@ -29,3 +29,7 @@ Thumbs.db
 
 # XcodeGen-generated iOS project (regenerated in CI from mobile/ios/project.yml)
 mobile/ios/Piik.xcodeproj/
+
+# Rust build output
+target/
+**/target/

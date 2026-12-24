@@ -1,0 +1,25 @@
+[package]
+name = "piik-ios"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.91"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+anyhow = "1"
+libc = "0.2"
+log = "0.4"
+piik-native = { path = "../native", default-features = false }
+piik-server = { path = "../server", default-features = false }
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "net"] }
+
+# Workspace-root patch; match Native/Server and Android removal criteria.
+[patch.crates-io]
+hyper-util = { path = "../../native/third_party/hyper-util" }
+ndk = { path = "../../native/third_party/ndk" }
+rtc-turn = { path = "../../native/third_party/rtc-turn" }
+
+[workspace]
