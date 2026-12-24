@@ -68,7 +68,7 @@ jobs:
           test -n "$DEVICE_APP"
           rm -rf build/ios/ipa && mkdir -p build/ios/ipa/Payload
           cp -R "$DEVICE_APP" build/ios/ipa/Payload/Piik.app
-          (cd build/ios/ipa && zip -r -q ../../piik-ios-unsigned.ipa Payload)
+          (cd build/ios/ipa && zip -r -q ../piik-ios-unsigned.ipa Payload)
 
       - uses: actions/upload-artifact@v7
         with:
